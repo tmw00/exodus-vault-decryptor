@@ -1,0 +1,17 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exodus-vault-decryptor"
+version = "1.0.0"
+description = "Offline decryptor and key extractor for local Exodus wallet vault files"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+exodus-vault = "app.main:main"
+
+[tool.setuptools]
+packages = ["app"]
