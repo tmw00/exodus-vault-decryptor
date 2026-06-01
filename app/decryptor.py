@@ -15,3 +15,12 @@ import os
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+BLOCK_SIZE = 16
+DEFAULT_N = 1024
+DEFAULT_R = 8
+DEFAULT_P = 1
+DEFAULT_DKLEN = 32
+
+
+class VaultError(Exception):
+    """Raised when a vault file cannot be parsed or decrypted."""
