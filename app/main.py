@@ -7,3 +7,12 @@ import json
 import os
 import sys
 from typing import List, Optional, Sequence
+
+from app.decryptor import (
+    VaultError,
+    decrypt_vault,
+    extract_keys,
+    load_vault,
+    parse_candidates,
+    recover_password,
+    summarize,
