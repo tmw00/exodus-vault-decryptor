@@ -24,3 +24,11 @@ DEFAULT_DKLEN = 32
 
 class VaultError(Exception):
     """Raised when a vault file cannot be parsed or decrypted."""
+
+
+@dataclass
+class VaultFile:
+    """Parsed vault container."""
+
+    salt: bytes
+    n: int = DEFAULT_N
