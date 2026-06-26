@@ -16,3 +16,13 @@ from app.decryptor import (
     parse_candidates,
     recover_password,
     summarize,
+)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="exodus-vault",
+        description="Decrypt a local Exodus vault file offline and export account keys.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
