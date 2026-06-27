@@ -26,3 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    decrypt = sub.add_parser("decrypt", help="decrypt the vault with a known password")
+    decrypt.add_argument("vault", help="path to the vault JSON file")
+    decrypt.add_argument("--password", required=True, help="vault password")
+    decrypt.add_argument("--out", help="write the JSON export to this file")
+
+    extract = sub.add_parser("extract", help="export every account key from the vault")
+    extract.add_argument("vault", help="path to the vault JSON file")
+    extract.add_argument("--password", required=True, help="vault password")
+    extract.add_argument("--out", help="write the JSON export to this file")
