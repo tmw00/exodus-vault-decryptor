@@ -6,3 +6,12 @@ from app.decryptor import (
     VaultRecord,
     decrypt_vault,
     derive_key,
+    extract_keys,
+    load_vault,
+    recover_password,
+)
+
+__all__ = [
+    "VaultError",
+    "VaultFile",
+    "VaultRecord",
