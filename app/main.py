@@ -35,3 +35,12 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("vault", help="path to the vault JSON file")
     extract.add_argument("--password", required=True, help="vault password")
     extract.add_argument("--out", help="write the JSON export to this file")
+
+    recover = sub.add_parser("recover", help="try candidate passwords until one decrypts")
+    recover.add_argument("vault", help="path to the vault JSON file")
+    recover.add_argument("--candidates", required=True, help="path to a newline separated wordlist")
+
+    info = sub.add_parser("info", help="show vault header metadata without decrypting")
+    info.add_argument("vault", help="path to the vault JSON file")
+    return parser
+
