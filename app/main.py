@@ -44,3 +44,12 @@ def build_parser() -> argparse.ArgumentParser:
     info.add_argument("vault", help="path to the vault JSON file")
     return parser
 
+
+def _read_candidates(path: str) -> List[str]:
+    if not os.path.isfile(path):
+        raise VaultError(f"candidate file not found: {path}")
+    with open(path, "r", encoding="utf-8") as handle:
+        return [line.rstrip("\n") for line in handle]
+
+
+def _emit(payload: object, out_path: Optional[str]) -> None:
