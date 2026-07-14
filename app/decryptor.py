@@ -32,3 +32,12 @@ class VaultFile:
 
     salt: bytes
     n: int = DEFAULT_N
+    r: int = DEFAULT_R
+    p: int = DEFAULT_P
+    dklen: int = DEFAULT_DKLEN
+    records: List[Dict[str, object]] = field(default_factory=list)
+
+
+@dataclass
+class VaultRecord:
+    """A single decrypted account record."""
