@@ -41,3 +41,11 @@ class VaultFile:
 @dataclass
 class VaultRecord:
     """A single decrypted account record."""
+
+    account_id: str
+    asset: str
+    kind: str
+    value: str
+    label: str = ""
+
+    def as_dict(self) -> Dict[str, str]:
