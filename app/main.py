@@ -53,3 +53,12 @@ def _read_candidates(path: str) -> List[str]:
 
 
 def _emit(payload: object, out_path: Optional[str]) -> None:
+    text = json.dumps(payload, indent=2, sort_keys=True)
+    if out_path:
+        with open(out_path, "w", encoding="utf-8") as handle:
+            handle.write(text + "\n")
+        print(f"wrote {out_path}")
+        return
+    print(text)
+
+
