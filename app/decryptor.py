@@ -49,3 +49,12 @@ class VaultRecord:
     label: str = ""
 
     def as_dict(self) -> Dict[str, str]:
+        return {
+            "account_id": self.account_id,
+            "asset": self.asset,
+            "kind": self.kind,
+            "value": self.value,
+            "label": self.label,
+        }
+
+
