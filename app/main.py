@@ -62,3 +62,12 @@ def _emit(payload: object, out_path: Optional[str]) -> None:
     print(text)
 
 
+def run(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        if args.command == "info":
+            vault = load_vault(args.vault)
+            _emit(
+                {
+                    "salt_bytes": len(vault.salt),
