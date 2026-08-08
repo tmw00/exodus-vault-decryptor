@@ -15,3 +15,11 @@ from app.decryptor import (
     recover_password,
     summarize,
 )
+from app.main import run
+
+SALT = b"exodus-vault-salt-01"
+RECORDS = [
+    {
+        "account_id": "btc-1",
+        "asset": "BTC",
+        "kind": "key",
