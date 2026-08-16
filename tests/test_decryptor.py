@@ -23,3 +23,12 @@ RECORDS = [
         "account_id": "btc-1",
         "asset": "BTC",
         "kind": "key",
+        "value": "sample-btc-key-material",
+        "label": "Bitcoin main",
+    },
+    {
+        "account_id": "eth-1",
+        "asset": "ETH",
+        "kind": "key",
+        "value": "sample-eth-key-material",
+        "label": "Ethereum main",
