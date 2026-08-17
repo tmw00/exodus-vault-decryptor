@@ -58,3 +58,11 @@ class VaultRecord:
         }
 
 
+def _b64decode(value: object, field_name: str) -> bytes:
+    if not isinstance(value, str):
+        raise VaultError(f"field {field_name} must be a base64 string")
+    try:
+        return base64.b64decode(value, validate=True)
+    except (ValueError, TypeError) as exc:
+        raise VaultError(f"field {field_name} is not valid base64") from exc
+
