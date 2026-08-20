@@ -71,3 +71,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             _emit(
                 {
                     "salt_bytes": len(vault.salt),
+                    "n": vault.n,
+                    "r": vault.r,
+                    "p": vault.p,
+                    "dklen": vault.dklen,
+                    "records": len(vault.records),
+                },
+                None,
+            )
+            return 0
