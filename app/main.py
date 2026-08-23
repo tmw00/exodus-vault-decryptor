@@ -80,3 +80,13 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
                 None,
             )
             return 0
+        if args.command == "recover":
+            vault = load_vault(args.vault)
+            candidates = parse_candidates(_read_candidates(args.candidates))
+            found = recover_password(vault, candidates)
+            if found is None:
+                print("no candidate password matched", file=sys.stderr)
+                return 1
+            print(found)
+            return 0
+        vault = load_vault(args.vault)
