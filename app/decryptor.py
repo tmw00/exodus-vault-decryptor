@@ -66,3 +66,12 @@ def _b64decode(value: object, field_name: str) -> bytes:
     except (ValueError, TypeError) as exc:
         raise VaultError(f"field {field_name} is not valid base64") from exc
 
+
+def _b64encode(raw: bytes) -> str:
+    return base64.b64encode(raw).decode("ascii")
+
+
+def load_vault(path: str) -> VaultFile:
+    """Read and validate a vault container from disk."""
+    if not os.path.isfile(path):
+        raise VaultError(f"vault file not found: {path}")
