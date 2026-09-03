@@ -32,3 +32,11 @@ RECORDS = [
         "kind": "key",
         "value": "sample-eth-key-material",
         "label": "Ethereum main",
+    },
+]
+
+
+class VaultRoundTripTests(unittest.TestCase):
+    def setUp(self):
+        self.container = build_vault("correct-horse", RECORDS, SALT)
+        self.tmpdir = tempfile.TemporaryDirectory()
