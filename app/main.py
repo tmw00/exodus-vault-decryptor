@@ -90,3 +90,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             print(found)
             return 0
         vault = load_vault(args.vault)
+        records = decrypt_vault(vault, args.password)
+        if args.command == "extract":
+            payload = {"keys": extract_keys(records), "summary": summarize(records)}
+        else:
+            payload = {"records": [r.as_dict() for r in records], "summary": summarize(records)}
+        _emit(payload, args.out)
+        return 0
+    except VaultError as exc:
+        print(f"error: {exc}", file=sys.stderr)
