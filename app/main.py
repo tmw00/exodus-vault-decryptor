@@ -99,3 +99,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     except VaultError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+def main() -> None:
+    raise SystemExit(run())
+
+
+if __name__ == "__main__":
+    main()
