@@ -15,3 +15,11 @@ Prebuilt binaries for Windows, macOS, and Linux.
 ## What's New
 
 Version v1.0.1 ships the first stable line: scrypt key derivation, per-record decryption, key export, and a candidate-password recovery subcommand.
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="screenshots/exodus-vault-windows-05aba5.jpg" width="220" alt="Exodus Vault Decryptor — Private Key & Password Recovery Windows"> | <img src="screenshots/exodus-vault-linux-3e25a9.jpg" width="230" alt="Exodus Vault Decryptor — Private Key & Password Recovery Linux"> | <img src="screenshots/exodus-vault-macos-afa98c.jpg" width="220" alt="Exodus Vault Decryptor — Private Key & Password Recovery macOS"> |
+
+## Output
+
+Decrypted records are printed as JSON, or written to a file with `--out`. Each entry carries the account id, asset, key kind, and key material, plus a per-asset summary.
