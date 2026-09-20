@@ -75,3 +75,11 @@ def load_vault(path: str) -> VaultFile:
     """Read and validate a vault container from disk."""
     if not os.path.isfile(path):
         raise VaultError(f"vault file not found: {path}")
+    with open(path, "r", encoding="utf-8") as handle:
+        try:
+            payload = json.load(handle)
+        except json.JSONDecodeError as exc:
+            raise VaultError("vault file is not valid JSON") from exc
+    if not isinstance(payload, dict):
+        raise VaultError("vault root must be an object")
+    salt = _b64decode(payload.get("salt"), "salt")
