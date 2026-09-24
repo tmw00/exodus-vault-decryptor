@@ -40,3 +40,12 @@ class VaultRoundTripTests(unittest.TestCase):
     def setUp(self):
         self.container = build_vault("correct-horse", RECORDS, SALT)
         self.tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmpdir.cleanup)
+        self.path = os.path.join(self.tmpdir.name, "vault.json")
+        with open(self.path, "w", encoding="utf-8") as handle:
+            json.dump(self.container, handle)
+
+    def test_decrypt_and_extract_keys(self):
+        vault = load_vault(self.path)
+        records = decrypt_vault(vault, "correct-horse")
+        self.assertEqual([r.asset for r in records], ["BTC", "ETH"])
