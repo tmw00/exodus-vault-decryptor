@@ -83,3 +83,12 @@ def load_vault(path: str) -> VaultFile:
     if not isinstance(payload, dict):
         raise VaultError("vault root must be an object")
     salt = _b64decode(payload.get("salt"), "salt")
+    if len(salt) < 8:
+        raise VaultError("salt must be at least 8 bytes")
+    records = payload.get("records")
+    if not isinstance(records, list) or not records:
+        raise VaultError("vault must contain at least one record")
+    return VaultFile(
+        salt=salt,
+        n=int(payload.get("n", DEFAULT_N)),
+        r=int(payload.get("r", DEFAULT_R)),
