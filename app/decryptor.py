@@ -92,3 +92,11 @@ def load_vault(path: str) -> VaultFile:
         salt=salt,
         n=int(payload.get("n", DEFAULT_N)),
         r=int(payload.get("r", DEFAULT_R)),
+        p=int(payload.get("p", DEFAULT_P)),
+        dklen=int(payload.get("dklen", DEFAULT_DKLEN)),
+        records=list(records),
+    )
+
+def derive_key(vault: VaultFile, password: str) -> bytes:
+    """Derive the vault key from a candidate password."""
+    if not password:
