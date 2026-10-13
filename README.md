@@ -23,3 +23,11 @@ Version v1.0.1 ships the first stable line: scrypt key derivation, per-record de
 ## Output
 
 Decrypted records are printed as JSON, or written to a file with `--out`. Each entry carries the account id, asset, key kind, and key material, plus a per-asset summary.
+
+![Exodus Vault Decryptor — Private Key & Password Recovery console log](screenshots/exodus-vault-view1-0acf79.webp)
+
+## Changelog
+
+- v1.0.0 — initial release with `decrypt`, `extract`, `recover`, and `info` subcommands.
+- v1.0.1 — clearer errors for truncated vault files and an `--out` path check before decryption starts.
+
