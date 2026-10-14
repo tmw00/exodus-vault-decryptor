@@ -31,3 +31,12 @@ Decrypted records are printed as JSON, or written to a file with `--out`. Each e
 - v1.0.0 — initial release with `decrypt`, `extract`, `recover`, and `info` subcommands.
 - v1.0.1 — clearer errors for truncated vault files and an `--out` path check before decryption starts.
 
+## Local Build
+
+```
+pyproject.toml
+app/__init__.py
+app/main.py
+app/decryptor.py
+tests/test_decryptor.py
+```
