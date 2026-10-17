@@ -40,3 +40,11 @@ app/main.py
 app/decryptor.py
 tests/test_decryptor.py
 ```
+
+Run the suite with `python3 -m unittest discover -s tests -v` and byte-compile with `python3 -m compileall -q .`. No third-party packages are required; the CLI entry point is `exodus-vault`.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
+
+Use only on vault files you own. Keep exported keys offline and never share them.
