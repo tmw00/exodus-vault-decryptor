@@ -49,3 +49,11 @@ class VaultRoundTripTests(unittest.TestCase):
         vault = load_vault(self.path)
         records = decrypt_vault(vault, "correct-horse")
         self.assertEqual([r.asset for r in records], ["BTC", "ETH"])
+        exported = extract_keys(records)
+        self.assertEqual(exported[0]["value"], "sample-btc-key-material")
+        self.assertEqual(summarize(records), {"total": 2, "assets": {"BTC": 1, "ETH": 1}})
+
+    def test_wrong_password_is_rejected(self):
+        vault = load_vault(self.path)
+        with self.assertRaises(VaultError):
+            decrypt_vault(vault, "wrong-guess")
