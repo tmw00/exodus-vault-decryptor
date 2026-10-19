@@ -100,3 +100,12 @@ def load_vault(path: str) -> VaultFile:
 def derive_key(vault: VaultFile, password: str) -> bytes:
     """Derive the vault key from a candidate password."""
     if not password:
+        raise VaultError("password must not be empty")
+    return hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=vault.salt,
+        n=vault.n,
+        r=vault.r,
+        p=vault.p,
+        dklen=vault.dklen,
+    )
