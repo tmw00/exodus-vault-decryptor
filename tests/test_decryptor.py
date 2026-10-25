@@ -57,3 +57,12 @@ class VaultRoundTripTests(unittest.TestCase):
         vault = load_vault(self.path)
         with self.assertRaises(VaultError):
             decrypt_vault(vault, "wrong-guess")
+
+    def test_recover_password_finds_candidate(self):
+        vault = load_vault(self.path)
+        candidates = parse_candidates(["", "wrong-guess", "correct-horse", "correct-horse"])
+        self.assertEqual(candidates, ("wrong-guess", "correct-horse"))
+        self.assertEqual(recover_password(vault, candidates), "correct-horse")
+        self.assertIsNone(recover_password(vault, ["nope", "still-nope"]))
+
+    def test_cli_recover_command(self):
