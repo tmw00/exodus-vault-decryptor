@@ -109,3 +109,11 @@ def derive_key(vault: VaultFile, password: str) -> bytes:
         p=vault.p,
         dklen=vault.dklen,
     )
+
+
+def _keystream(key: bytes, iv: bytes, length: int) -> bytes:
+    """Counter-mode keystream built from HMAC-SHA256."""
+    out = bytearray()
+    counter = 0
+    while len(out) < length:
+        block = hmac.new(key, iv + counter.to_bytes(4, "big"), hashlib.sha256).digest()
