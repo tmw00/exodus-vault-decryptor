@@ -66,3 +66,11 @@ class VaultRoundTripTests(unittest.TestCase):
         self.assertIsNone(recover_password(vault, ["nope", "still-nope"]))
 
     def test_cli_recover_command(self):
+        wordlist = os.path.join(self.tmpdir.name, "words.txt")
+        with open(wordlist, "w", encoding="utf-8") as handle:
+            handle.write("wrong-guess\ncorrect-horse\n")
+        self.assertEqual(run(["recover", self.path, "--candidates", wordlist]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
