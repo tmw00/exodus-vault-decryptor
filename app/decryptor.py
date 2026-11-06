@@ -117,3 +117,12 @@ def _keystream(key: bytes, iv: bytes, length: int) -> bytes:
     counter = 0
     while len(out) < length:
         block = hmac.new(key, iv + counter.to_bytes(4, "big"), hashlib.sha256).digest()
+        out.extend(block)
+        counter += 1
+    return bytes(out[:length])
+
+
+def _xor(data: bytes, stream: bytes) -> bytes:
+    return bytes(a ^ b for a, b in zip(data, stream))
+
+
