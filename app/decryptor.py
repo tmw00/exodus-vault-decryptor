@@ -126,3 +126,12 @@ def _xor(data: bytes, stream: bytes) -> bytes:
     return bytes(a ^ b for a, b in zip(data, stream))
 
 
+def _pkcs7_pad(data: bytes) -> bytes:
+    pad = BLOCK_SIZE - (len(data) % BLOCK_SIZE)
+    return data + bytes([pad]) * pad
+
+
+def _pkcs7_unpad(data: bytes) -> bytes:
+    if not data or len(data) % BLOCK_SIZE != 0:
+        raise VaultError("ciphertext length is not a multiple of the block size")
+    pad = data[-1]
