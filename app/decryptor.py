@@ -135,3 +135,11 @@ def _pkcs7_unpad(data: bytes) -> bytes:
     if not data or len(data) % BLOCK_SIZE != 0:
         raise VaultError("ciphertext length is not a multiple of the block size")
     pad = data[-1]
+    if pad < 1 or pad > BLOCK_SIZE:
+        raise VaultError("invalid padding byte")
+    if data[-pad:] != bytes([pad]) * pad:
+        raise VaultError("invalid padding contents")
+    return data[:-pad]
+
+
+def encrypt_record(key: bytes, iv: bytes, plaintext: bytes) -> bytes:
