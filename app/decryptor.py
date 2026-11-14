@@ -143,3 +143,12 @@ def _pkcs7_unpad(data: bytes) -> bytes:
 
 
 def encrypt_record(key: bytes, iv: bytes, plaintext: bytes) -> bytes:
+    """Encrypt a record body with the vault key (used by fixtures and tests)."""
+    if len(iv) != BLOCK_SIZE:
+        raise VaultError("iv must be exactly 16 bytes")
+    body = _pkcs7_pad(plaintext)
+    return _xor(body, _keystream(key, iv, len(body)))
+
+
+def decrypt_record(key: bytes, iv: bytes, ciphertext: bytes) -> bytes:
+    """Decrypt a record body and strip its padding."""
