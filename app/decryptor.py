@@ -152,3 +152,11 @@ def encrypt_record(key: bytes, iv: bytes, plaintext: bytes) -> bytes:
 
 def decrypt_record(key: bytes, iv: bytes, ciphertext: bytes) -> bytes:
     """Decrypt a record body and strip its padding."""
+    if len(iv) != BLOCK_SIZE:
+        raise VaultError("iv must be exactly 16 bytes")
+    body = _xor(ciphertext, _keystream(key, iv, len(ciphertext)))
+    return _pkcs7_unpad(body)
+
+
+def decrypt_vault(vault: VaultFile, password: str) -> List[VaultRecord]:
+    """Decrypt every record in the vault using the supplied password."""
