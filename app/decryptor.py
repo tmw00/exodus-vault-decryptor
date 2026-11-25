@@ -160,3 +160,12 @@ def decrypt_record(key: bytes, iv: bytes, ciphertext: bytes) -> bytes:
 
 def decrypt_vault(vault: VaultFile, password: str) -> List[VaultRecord]:
     """Decrypt every record in the vault using the supplied password."""
+    key = derive_key(vault, password)
+    decrypted: List[VaultRecord] = []
+    for index, raw in enumerate(vault.records):
+        if not isinstance(raw, dict):
+            raise VaultError(f"record {index} must be an object")
+        iv = _b64decode(raw.get("iv"), f"record {index} iv")
+        body = _b64decode(raw.get("data"), f"record {index} data")
+        try:
+            plaintext = decrypt_record(key, iv, body)
