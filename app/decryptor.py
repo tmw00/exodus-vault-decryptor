@@ -169,3 +169,11 @@ def decrypt_vault(vault: VaultFile, password: str) -> List[VaultRecord]:
         body = _b64decode(raw.get("data"), f"record {index} data")
         try:
             plaintext = decrypt_record(key, iv, body)
+        except VaultError as exc:
+            raise VaultError("wrong password or corrupted vault record") from exc
+        try:
+            decoded = json.loads(plaintext.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise VaultError("decrypted record is not valid JSON") from exc
+        if not isinstance(decoded, dict):
+            raise VaultError("decrypted record must be an object")
