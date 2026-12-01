@@ -177,3 +177,12 @@ def decrypt_vault(vault: VaultFile, password: str) -> List[VaultRecord]:
             raise VaultError("decrypted record is not valid JSON") from exc
         if not isinstance(decoded, dict):
             raise VaultError("decrypted record must be an object")
+        decrypted.append(
+            VaultRecord(
+                account_id=str(decoded.get("account_id", f"account-{index}")),
+                asset=str(decoded.get("asset", "UNKNOWN")),
+                kind=str(decoded.get("kind", "key")),
+                value=str(decoded.get("value", "")),
+                label=str(decoded.get("label", "")),
+            )
+        )
