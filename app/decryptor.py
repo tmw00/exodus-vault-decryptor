@@ -186,3 +186,11 @@ def decrypt_vault(vault: VaultFile, password: str) -> List[VaultRecord]:
                 label=str(decoded.get("label", "")),
             )
         )
+    return decrypted
+
+
+def extract_keys(records: Iterable[VaultRecord]) -> List[Dict[str, str]]:
+    """Flatten decrypted records into exportable key entries."""
+    export: List[Dict[str, str]] = []
+    for record in records:
+        if not record.value:
