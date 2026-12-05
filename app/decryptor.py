@@ -194,3 +194,12 @@ def extract_keys(records: Iterable[VaultRecord]) -> List[Dict[str, str]]:
     export: List[Dict[str, str]] = []
     for record in records:
         if not record.value:
+            continue
+        export.append(record.as_dict())
+    return export
+
+
+def recover_password(vault: VaultFile, candidates: Sequence[str]) -> Optional[str]:
+    """Return the first candidate password that successfully decrypts the vault."""
+    for candidate in candidates:
+        if not candidate:
