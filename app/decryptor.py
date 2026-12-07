@@ -203,3 +203,11 @@ def recover_password(vault: VaultFile, candidates: Sequence[str]) -> Optional[st
     """Return the first candidate password that successfully decrypts the vault."""
     for candidate in candidates:
         if not candidate:
+            continue
+        try:
+            decrypt_vault(vault, candidate)
+        except VaultError:
+            continue
+        return candidate
+    return None
+
