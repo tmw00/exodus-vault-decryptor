@@ -211,3 +211,12 @@ def recover_password(vault: VaultFile, candidates: Sequence[str]) -> Optional[st
         return candidate
     return None
 
+
+def build_vault(
+    password: str,
+    records: Sequence[Dict[str, str]],
+    salt: bytes,
+    n: int = DEFAULT_N,
+    r: int = DEFAULT_R,
+    p: int = DEFAULT_P,
+) -> Dict[str, object]:
