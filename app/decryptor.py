@@ -228,3 +228,12 @@ def build_vault(
         iv = hashlib.sha256(salt + index.to_bytes(4, "big")).digest()[:BLOCK_SIZE]
         plaintext = json.dumps(record, sort_keys=True).encode("utf-8")
         encoded.append({"iv": _b64encode(iv), "data": _b64encode(encrypt_record(key, iv, plaintext))})
+    return {
+        "salt": _b64encode(salt),
+        "n": n,
+        "r": r,
+        "p": p,
+        "dklen": DEFAULT_DKLEN,
+        "records": encoded,
+    }
+
