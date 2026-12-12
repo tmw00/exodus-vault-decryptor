@@ -220,3 +220,11 @@ def build_vault(
     r: int = DEFAULT_R,
     p: int = DEFAULT_P,
 ) -> Dict[str, object]:
+    """Assemble a vault container from plaintext records."""
+    vault = VaultFile(salt=salt, n=n, r=r, p=p, records=[])
+    key = derive_key(vault, password)
+    encoded: List[Dict[str, str]] = []
+    for index, record in enumerate(records):
+        iv = hashlib.sha256(salt + index.to_bytes(4, "big")).digest()[:BLOCK_SIZE]
+        plaintext = json.dumps(record, sort_keys=True).encode("utf-8")
+        encoded.append({"iv": _b64encode(iv), "data": _b64encode(encrypt_record(key, iv, plaintext))})
