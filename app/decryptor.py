@@ -237,3 +237,11 @@ def build_vault(
         "records": encoded,
     }
 
+
+def summarize(records: Sequence[VaultRecord]) -> Dict[str, object]:
+    """Group decrypted records by asset for reporting."""
+    assets: Dict[str, int] = {}
+    for record in records:
+        assets[record.asset] = assets.get(record.asset, 0) + 1
+    return {"total": len(records), "assets": assets}
+
