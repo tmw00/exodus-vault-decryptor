@@ -245,3 +245,12 @@ def summarize(records: Sequence[VaultRecord]) -> Dict[str, object]:
         assets[record.asset] = assets.get(record.asset, 0) + 1
     return {"total": len(records), "assets": assets}
 
+
+def parse_candidates(values: Iterable[str]) -> Tuple[str, ...]:
+    """Normalize candidate passwords, dropping blanks and duplicates."""
+    seen: List[str] = []
+    for value in values:
+        item = value.strip()
+        if item and item not in seen:
+            seen.append(item)
+    return tuple(seen)
